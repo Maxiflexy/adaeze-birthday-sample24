@@ -1,0 +1,135 @@
+:root{
+  --blue:#7fb0ff; --blue-d:#4f6fd8; --lilac:#c5b0f5; --lilac-d:#8a6fd6;
+  --ink:#43498f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  color:var(--ink);
+  background:linear-gradient(160deg,#ffffff 0%,#eef2ff 35%,#e8e0fb 70%,#dce8ff 100%);
+  background-attachment:fixed;
+  min-height:100svh; overflow-x:hidden; overflow-y:auto; position:relative;
+  display:flex;flex-direction:column;
+}
+.bg-hearts,.bubbles{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.bg-hearts{z-index:0}
+.bubbles{z-index:5}
+.bg-heart{position:absolute;bottom:-30px;opacity:.35;animation:floatUp linear forwards}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(20deg)}}
+
+.stage{
+  position:relative;z-index:2;flex:1;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:24px 20px 10px;gap:14px;
+}
+.title{
+  font-family:'Playfair Display',serif;font-weight:700;
+  font-size:clamp(1.9rem,6.2vw,3.4rem);line-height:1.15;
+  background:linear-gradient(90deg,var(--blue-d),var(--lilac-d));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:fadeDown 1s ease both;
+}
+.heart{-webkit-text-fill-color:initial;display:inline-block;animation:beat 1.4s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.sub{font-size:clamp(1.1rem,3.5vw,1.5rem);font-style:italic;animation:fadeDown 1s .25s ease both}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+
+.msg{
+  position:relative;width:132px;height:132px;margin:18px 0 6px;border:0;border-radius:50%;
+  background:linear-gradient(145deg,#fff,#ece6ff);cursor:pointer;
+  box-shadow:0 12px 34px rgba(120,110,220,.35),inset 0 0 0 2px #fff;
+  display:grid;place-items:center;animation:bob 3s ease-in-out infinite;
+  -webkit-tap-highlight-color:transparent;transition:transform .2s;
+}
+.msg:hover{transform:scale(1.07)}
+.msg:active{transform:scale(.95)}
+.msg-icon{width:68px;height:68px;filter:drop-shadow(0 4px 6px rgba(100,100,200,.3))}
+.msg-ring{position:absolute;inset:0;border-radius:50%;border:2px solid var(--lilac);animation:ring 2.4s ease-out infinite}
+.msg-ring.r2{animation-delay:1.2s;border-color:var(--blue)}
+@keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.7);opacity:0}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.hint{font-size:clamp(1rem,3vw,1.2rem);opacity:.85;transition:opacity .4s}
+
+/* carousel: set is duplicated in JS, so -50% lands exactly on the start => no gap */
+.carousel{
+  position:relative;z-index:2;width:100%;padding:18px 0 34px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+}
+.track{display:flex;width:max-content;animation:scroll var(--dur,60s) linear infinite;will-change:transform}
+.carousel:hover .track,.carousel.paused .track{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.item{
+  flex:none;width:clamp(120px,22vw,190px);aspect-ratio:3/4;margin-right:16px;
+  border-radius:18px;overflow:hidden;background:#fff;cursor:pointer;
+  border:3px solid #fff;box-shadow:0 8px 22px rgba(110,100,210,.28);
+  transition:transform .25s;
+}
+.item:hover{transform:translateY(-6px) scale(1.04)}
+.item img,.item video{width:100%;height:100%;object-fit:cover;display:block}
+
+/* bubbles */
+.bubble{
+  position:absolute;bottom:-90px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.95) 0 10%,rgba(255,255,255,.25) 22%,var(--c) 70%,rgba(255,255,255,.55) 100%);
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:inset -4px -6px 12px rgba(255,255,255,.4),0 4px 14px rgba(120,120,220,.18);
+  animation:rise var(--t) linear forwards, sway var(--s) ease-in-out infinite alternate;
+}
+@keyframes rise{to{bottom:112vh}}
+@keyframes sway{from{margin-left:-18px}to{margin-left:18px}}
+.bubble.pop{animation:pop .25s ease-out forwards}
+@keyframes pop{to{transform:scale(1.6);opacity:0}}
+
+/* "I love you" */
+.love{position:fixed;inset:0;z-index:20;display:grid;place-items:center;pointer-events:none;opacity:0;
+  background:rgba(235,230,255,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:opacity .6s}
+.love.show{opacity:1}
+.love span{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,11vw,5.5rem);font-weight:700;
+  background:linear-gradient(90deg,var(--blue-d),var(--lilac-d));-webkit-background-clip:text;background-clip:text;color:transparent;
+  transform:scale(.6);transition:transform 1s cubic-bezier(.2,1.4,.4,1)}
+.love.show span{transform:scale(1)}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:18px;
+  background:rgba(225,220,250,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:fade .6s ease}
+.modal[hidden],.lightbox[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.card{position:relative;width:min(560px,100%);max-height:88svh;overflow-y:auto;background:#fffdff;
+  border-radius:20px;border-top:5px solid var(--lilac);padding:30px 26px 28px;
+  box-shadow:0 24px 60px rgba(90,80,190,.35);animation:rise2 .8s cubic-bezier(.2,.9,.3,1)}
+@keyframes rise2{from{opacity:0;transform:translateY(40px) scale(.95)}}
+.card h2{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,5vw,1.9rem);margin-bottom:16px;
+  background:linear-gradient(90deg,var(--blue-d),var(--lilac-d));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card .body p{font-size:clamp(1.15rem,3.8vw,1.35rem);line-height:1.55;margin-bottom:14px;font-weight:500;
+  opacity:0;transform:translateY(10px);animation:line .9s ease forwards}
+@keyframes line{to{opacity:1;transform:none}}
+.close{position:absolute;top:10px;right:14px;border:0;background:none;font-size:1.4rem;color:var(--lilac-d);cursor:pointer;padding:6px}
+
+.lightbox{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(40,40,90,.8);padding:16px}
+.lightbox img,.lightbox video{max-width:100%;max-height:92svh;border-radius:16px;border:4px solid #fff}
+
+.burst{position:fixed;z-index:50;pointer-events:none;font-size:1.4rem;animation:burst 1.4s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+
+/* small / short phones and landscape */
+@media (max-width:480px){
+  .stage{padding:20px 16px 6px;gap:10px}
+  .item{margin-right:12px;border-radius:14px}
+  .card{padding:26px 20px 22px}
+}
+@media (max-height:640px){
+  .msg{width:96px;height:96px;margin:8px 0 2px}
+  .msg-icon{width:50px;height:50px}
+  .carousel{padding:10px 0 18px}
+  .item{width:clamp(90px,16vw,120px)}
+}
+@media (max-height:640px) and (orientation:landscape){
+  .stage{padding-top:12px;gap:6px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .track{animation-duration:200s}.bubble{animation-duration:30s,6s}
+  .msg,.msg-ring,.heart{animation:none}
+}

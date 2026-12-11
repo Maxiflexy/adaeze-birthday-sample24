@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday, Adaeze 💙</title>
+<meta name="theme-color" content="#e9e4fb">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-hearts" id="hearts" aria-hidden="true"></div>
+<div class="bubbles" id="bubbles" aria-hidden="true"></div>
+
+<main class="stage">
+  <h1 class="title">Happy Birthday, Adaeze <span class="heart">💙</span></h1>
+  <p class="sub">I have something special for you…</p>
+
+  <button class="msg" id="msgBtn" aria-label="Open your birthday message">
+    <span class="msg-ring"></span>
+    <span class="msg-ring r2"></span>
+    <svg class="msg-icon" viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#8fb8ff"/><stop offset="1" stop-color="#b79cf5"/>
+        </linearGradient>
+      </defs>
+      <path d="M10 10h44a6 6 0 0 1 6 6v26a6 6 0 0 1-6 6H28L15 58V48h-5a6 6 0 0 1-6-6V16a6 6 0 0 1 6-6z" fill="url(#g)"/>
+      <path d="M32 40s-11-6.8-11-14a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 7.200-11 14-11 14z" fill="#fff"/>
+    </svg>
+  </button>
+  <p class="hint" id="hint">Tap the message to open your surprise 💙</p>
+</main>
+
+<section class="carousel" aria-label="Photos of Adaeze">
+  <div class="track" id="track"></div>
+</section>
+
+<div class="love" id="love" aria-hidden="true"><span>I love you 💙</span></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="card">
+    <button class="close" id="close" aria-label="Close">✕</button>
+    <h2 id="mTitle">Happy Birthday, Adaeze! 💙🎂🎉</h2>
+    <div class="body" id="mBody"></div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" hidden><div id="lbContent"></div></div>
+
+<script src="script.js"></script>
+</body>
+</html>
