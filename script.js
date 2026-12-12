@@ -87,6 +87,9 @@
     const p = document.createElement('p'); p.textContent = t;
     p.style.animationDelay = (0.5 + i*1.1) + 's'; body.appendChild(p);
   });
+  const sig = document.createElement('p'); sig.className = 'sig';
+  sig.innerHTML = 'With all my love,<br><strong>Aunty Njideka</strong> 💙';
+  sig.style.animationDelay = (0.5 + message.length*1.1) + 's'; body.appendChild(sig);
 
   const love = $('love'), modal = $('modal'); let opened = false;
   function burst(x,y){

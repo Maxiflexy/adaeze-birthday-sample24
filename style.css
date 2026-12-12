@@ -30,8 +30,6 @@ body{
   -webkit-background-clip:text;background-clip:text;color:transparent;
   animation:fadeDown 1s ease both;
 }
-.heart{-webkit-text-fill-color:initial;display:inline-block;animation:beat 1.4s infinite}
-@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
 .sub{font-size:clamp(1.1rem,3.5vw,1.5rem);font-style:italic;animation:fadeDown 1s .25s ease both}
 @keyframes fadeDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
 
@@ -82,7 +80,7 @@ body{
 .bubble.pop{animation:pop .25s ease-out forwards}
 @keyframes pop{to{transform:scale(1.6);opacity:0}}
 
-/* "I love you" */
+/* "Aunty Njideka loves you!" */
 .love{position:fixed;inset:0;z-index:20;display:grid;place-items:center;pointer-events:none;opacity:0;
   background:rgba(235,230,255,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:opacity .6s}
 .love.show{opacity:1}
@@ -104,6 +102,8 @@ body{
   background:linear-gradient(90deg,var(--blue-d),var(--lilac-d));-webkit-background-clip:text;background-clip:text;color:transparent}
 .card .body p{font-size:clamp(1.15rem,3.8vw,1.35rem);line-height:1.55;margin-bottom:14px;font-weight:500;
   opacity:0;transform:translateY(10px);animation:line .9s ease forwards}
+.card .body p.sig{text-align:right;font-style:italic;margin-top:18px;margin-bottom:0}
+.card .body p.sig strong{font-family:'Playfair Display',serif;font-size:1.15em;font-weight:700}
 @keyframes line{to{opacity:1;transform:none}}
 .close{position:absolute;top:10px;right:14px;border:0;background:none;font-size:1.4rem;color:var(--lilac-d);cursor:pointer;padding:6px}
 
@@ -131,5 +131,5 @@ body{
 
 @media (prefers-reduced-motion:reduce){
   .track{animation-duration:200s}.bubble{animation-duration:30s,6s}
-  .msg,.msg-ring,.heart{animation:none}
+  .msg,.msg-ring{animation:none}
 }
